@@ -1,2 +1,146 @@
-# XC-C1-German-Compressed-Interactive-Dictionary
- XC — CEFR C1 German Compact Interactive Dictionary (Verb Lookup Edition) A single, offline HTML file that turns 32,600 German word cards, 5,172 verb paradigms and a 564-node word-root network into one searchable, cross-linked study console.   XC欧标C1德语动词变位查阅迭代版.html · ~5.5 MB · zero dependencies · no server · no network · modern browser only.
+# XC — CEFR C1 German Compact Interactive Dictionary (Verb Lookup Edition)
+
+**A single, offline HTML file that turns 32,600 German word cards, 5,172 verb paradigms and a 564-node word-root network into one searchable, cross-linked study console.**
+
+`XC欧标C1德语动词变位查阅迭代版.html` · ~5.5 MB · zero dependencies · no server · no network · modern browser only.
+
+---
+
+## TL;DR
+
+Most German dictionaries give you *one* way to look up a verb. XC gives you **three coordinated layers** over the same 5,172 verbs:
+
+1. **Full paradigm tables** — 12 tense/mood groups × 6 persons = 72 cells per verb (372,384 cells total), including Konjunktiv I/II, the C1 *Ersatzregel*, separable prefixes and a `dass…` clause-order toggle.
+2. **Fast verb lookup** — 6 tense groups × 6 persons, imperative, Partizip II, auxiliary, category tags, A–Z index, 8 filters, search, random pick, and auto-attached appendix notes.
+3. **Root divergence** — 564 root nodes, 8 divergence modes, 4,009 word→root reverse links and a three-level radial SVG graph.
+
+Everything is bidirectionally linked: a paradigm card jumps to lookup, lookup jumps back to the full table, and both jump into the root network and the global word-card search.
+
+---
+
+## At a glance
+
+| Item | Count |
+|---|---|
+| Word cards | 32,600 |
+| Example sentences (DE / ZH / EN) | 59,649 |
+| C1 sentence patterns | 35 |
+| Full conjugation tables | 5,172 (72 cells each) |
+| Verb lookup entries | 5,172 (same verb set, fast 6-group view) |
+| Irregular-verb appendix | 184 rows |
+| Common Partizip II appendix | 71 rows |
+| Root-network nodes (dictionary) | 278 |
+| Radix nodes (divergence system) | 564 |
+| Word→root reverse links | 4,009 |
+| Association links | 108,257 |
+| C1 band / C1 official | 6,530 / 1,022 |
+| C1 reading texts / sentences | 5 / 50 |
+| View tabs | 7 |
+
+---
+
+## The seven views
+
+| Tab | What it does |
+|---|---|
+| **C1 Patterns** | 35 written C1 sentence skeletons with DE↔ZH example lines |
+| **Word Cards** | 32,600 compressed cards: article, plural, IPA, CEFR level, gloss, examples, derived forms, conjugation mini-preview |
+| **Root Network** | 278 nodes with a clickable radial SVG; click a member to jump to its card |
+| **C1 Texts** | 5 long-form reading texts, 50 sentence-by-sentence DE↔ZH pairs |
+| **Full Tables** | 5,172 × 72-cell paradigms, grouped into Indikativ / Konjunktiv I / Konjunktiv II |
+| **Verb Lookup** | A–Z index + 8 categories + search + random + 60-item paging list + detail pane |
+| **Root Divergence** | 8 root families, depth 1/2 SVG (root → word → related root), reverse lookup by word |
+
+---
+
+## Inside the verb system
+
+**Full tables (`完整变位表`)**
+- 12 groups: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I/II, Konjunktiv I (present/past/future), Konjunktiv II (present/past/future), plus Imperativ.
+- Non-finite forms: Infinitiv, *zu* + Infinitiv, Partizip I, Partizip II, Gerundivum, Ersatzinfinitiv; separable prefix is shown explicitly.
+- Where Konjunktiv I coincides with the indicative, the cell is highlighted and a Konjunktiv II / *würde* substitute is supplied (the C1 **Ersatzregel**).
+- `从句语序 dass…` toggle rewrites every form into subordinate-clause order (finite auxiliary last, separable prefix rejoined).
+- View switches: all / indicative / subjunctive / imperative-nonfinite, plus tag filters (real data, irregular, separable, Konj-I substitute, C1 verbs).
+
+**Verb lookup (`动词查阅`)**
+- Six groups: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konj II · Gegenwart.
+- 1,278 verbs carry **real conjugation fields** from the deutsch-karten / goethe-5000 dataset; irregular verbs without them were completed from a 291-row Lingolia strong/mixed verb table; prefixed verbs inherit their base verb's three stems; the rest are derived by weak-conjugation rules and marked as such.
+- 184-row textbook irregular-verb appendix and 71-row common Partizip II appendix appear automatically on the matching detail pane.
+- 8 teaching decomposition cards show *stem + ending → form* for weak, strong (umlaut), and other patterns.
+
+**Root divergence (`词根发散`)**
+- Modes: prefixes, suffixes, stems, semantic fields, pictorial radicals, classroom trunks/word fields, root/compound components, affix/stem.
+- Two depths: *root → word* and *root → word → related roots*; click any node to inspect its gloss, linked roots, linked cards, and conjugation entry.
+
+**Data provenance inside the UI** — every card carries a level badge, a source tag (`真数据` / `规则推导` / `Lingolia 校验` / `前缀继承` …), and a note field. `[真]` = corpus/dictionary example; `[译]` = a German sentence generated by direct translation from English/Chinese when no authentic example was available.
+
+---
+
+## Getting started
+
+1. Download `XC欧标C1德语动词变位查阅迭代版.html` (or clone this repository).
+2. Open it in **Chrome, Edge, Firefox or Safari** — double-click is enough; `file://` works.
+3. That's it. The entire dataset is gzip-compressed, base64-embedded in a single `<script id="DATA">` block and decompressed in-browser via `DecompressionStream('gzip')`. No install, no build, no CDN, no telemetry.
+
+> A recent browser is required for `DecompressionStream`. On older engines the page shows a clear decompression-failure hint instead of a blank screen.
+
+**Interaction cheat sheet**
+
+- `/` → focus global search · `Esc` → reset all filters
+- Sec buttons switch views; category buttons narrow the active view; toggle switches stack conditions
+- Click any card header to expand examples; click chips / `查阅 ⇥` / `词根发散查该词 ↗` to jump across views
+- In Verb Lookup: A–Z bar, category bar, live search, 🎲 random, 60-entry pager, detail table + appendix notes
+- In Root Divergence: pick a family, switch depth, type a word in the reverse-lookup box, click SVG nodes
+- Responsive: on screens ≤640 px the grids collapse to one column and the sticky toolbar becomes static
+
+---
+
+## Data sources and licensing
+
+| Source | Used for | License / note |
+|---|---|---|
+| deutsch-karten A1–C2 open dataset | articles, plural, IPA, English gloss, real conjugation fields, DE/EN examples, CEFR level | Goethe word list + de.wiktionary + FrequencyWords |
+| `hermitdave/FrequencyWords` (DE, OpenSubtitles 2018) | frequency & extended word forms | CC BY-SA 4.0 |
+| `gambolputty/german_nouns` (~90k nouns) | gender, number, case forms | WiktionaryDE, CC BY-SA 3.0 |
+| `ph98/german-cefr-wordlist`, DAFlex | CEFR level cross-checks | research datasets |
+| ECDICT | English→Chinese gloss mapping | open dictionary |
+| Lingolia irregular verb list (291 rows) | strong/mixed verb three stems, present-tense umlaut | web reference, queried 2026-12-27 |
+| Goethe-Zertifikat C1 spec, C1 grammar topic list, C1 precise-word list | C1 syllabus framing | public exam documentation |
+| `XCP 德意志课堂交互系统 1.0` | 5,172-entry verb lookup, 184/71 appendices, 564 radix nodes, lookup & divergence interaction | companion classroom project |
+| `走遍德国 A1` workbook, R1/N1 reports, K1 dictionary, course recordings | A1 foundation, exam-oriented labeling, teaching notes | course materials & derived study notes |
+
+Network research: **2026-12-22**; conjugation data compiled: **2026-12-27**.
+
+All upstream attributions remain with their respective owners. This compilation is a **teaching-oriented derivative** and is shared under the same ShareAlike spirit as its CC BY-SA inputs; if you redistribute a modified version, keep the attribution footer intact and preserve the upstream licenses. **Not affiliated with or endorsed by Goethe-Institut, telc or any examination board.**
+
+---
+
+## Scope and caveats
+
+- **No official B2/C1 word list exists.** Goethe-Institut publishes machine-readable word lists only up to B1; the C1 band here is a cross-approximation from frequency, CEFR-tagged datasets, abstract-noun suffixes and academic/argumentative vocabulary. Filter by `C1 官方 / C1 学术` to see that band alone.
+- **Word-root radiation is a memory aid, not historical etymology.** Nodes cluster shared stems, prefixes and suffixes; inflectional forms and compounds can land in the same family.
+- **Level, POS, article, plural and root tags for extended entries are partly rule-inferred** and marked as such on the card; they are not quoted textbook statements.
+- **Paradigm tables are study-oriented derivations.** Real fields take priority, Lingolia fills irregular gaps, prefixed verbs inherit, and the rest follow weak-conjugation rules (incl. `-e-` insertion after `-t/-d/-chn/-ffn/-gn`, no `ge-` for `-ieren` and inseparable prefixes, mid-inserted `ge-`/`zu` for separable verbs). Rare archaic 2nd-person singular and regional variants are not guaranteed to match Duden in every case.
+- Sentence skeletons, C1 reading texts and exam-topic tables are **pedagogically written**, not official exam material or leaked questions.
+- Chinese glosses are mapped from English; some entries intentionally keep the English gloss instead.
+
+---
+
+## Background
+
+This file grew out of a German A1 exam-preparation workflow: classroom recordings and transcripts, workbook answer keys, the R1/N1 exercise-book reports, and the K1 upgrade dictionary. The series then extended to CEFR B2 and C1 dictionaries, borrowing its compact-card interaction pattern from the English B2/C1 dictionary line. The **XC iteration** ports the 5,172-entry verb lookup layer and the 564-node root-divergence interaction from the `XCP 德意志课堂交互系统 1.0` classroom console into the C1 dictionary, so that a single verb can be examined as a 72-cell paradigm, a 6-group quick lookup, an appendix-checked irregular form and a node in a word-family graph — without leaving the file.
+
+Course-side context preserved in the labeling: A1 final-exam weighting (grammar/vocabulary 30, translation 30, writing 20), the two-minute open-topic oral report, the six-step listening report framework, and the "real data vs. derived" distinction that the instructor emphasized during review sessions.
+
+---
+
+## Contributing
+
+Corrections are welcome — especially:
+
+- verb forms that conflict with Duden / authentic corpora,
+- additional real (`[真]`) example sentences to replace translated ones,
+- false-positive root-family members,
+- accessibility and mobile-layout fixes.
+
+Please open an issue with the exact verb / root / card ID and a source for the correction. This is a single-file build: keep any change self-contained so the offline, no-build property survives.
